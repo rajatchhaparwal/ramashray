@@ -1,0 +1,5 @@
+/* App.css - minimal app-level styles */
+.app {
+  min-height: 100vh;
+  background: var(--dark);
+}

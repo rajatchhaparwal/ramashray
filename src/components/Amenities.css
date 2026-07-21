@@ -1,0 +1,150 @@
+.amenities {
+  padding: 120px 0;
+  background: linear-gradient(180deg, var(--dark) 0%, var(--dark-2) 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.amenities::before {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 900px;
+  height: 400px;
+  background: radial-gradient(ellipse, rgba(201, 168, 76, 0.04) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.amenities__header {
+  text-align: center;
+  margin-bottom: 64px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.amenities__title {
+  font-size: clamp(32px, 3.5vw, 52px);
+  color: var(--text-primary);
+  line-height: 1.15;
+}
+
+.amenities__title em {
+  font-style: italic;
+  color: var(--gold);
+}
+
+.amenities__desc {
+  font-size: 15.5px;
+  color: var(--text-muted);
+  max-width: 520px;
+  line-height: 1.8;
+  font-weight: 300;
+}
+
+/* Grid */
+.amenities__grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.amenity-card {
+  background: var(--dark-3);
+  padding: 36px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  transition: all var(--transition);
+  position: relative;
+  overflow: hidden;
+}
+
+.amenity-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  transform: scaleX(0);
+  transition: transform var(--transition);
+}
+
+.amenity-card:hover {
+  background: var(--dark-4);
+  transform: translateY(-2px);
+}
+
+.amenity-card:hover::before {
+  transform: scaleX(1);
+}
+
+.amenity-card__icon {
+  width: 48px;
+  height: 48px;
+  background: rgba(201, 168, 76, 0.08);
+  border-radius: var(--radius);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--transition);
+  border: 1px solid rgba(201, 168, 76, 0.12);
+}
+
+.amenity-card__icon svg {
+  width: 22px;
+  height: 22px;
+  color: var(--gold);
+}
+
+.amenity-card:hover .amenity-card__icon {
+  background: rgba(201, 168, 76, 0.15);
+  box-shadow: 0 0 16px rgba(201, 168, 76, 0.1);
+}
+
+.amenity-card__title {
+  font-family: 'Inter', sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-primary);
+  line-height: 1.3;
+}
+
+.amenity-card__desc {
+  font-size: 13.5px;
+  color: var(--text-dim);
+  line-height: 1.7;
+  font-weight: 300;
+}
+
+/* Responsive */
+@media (max-width: 1100px) {
+  .amenities__grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .amenities__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .amenities__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .amenity-card {
+    padding: 24px 20px;
+  }
+}

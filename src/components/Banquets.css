@@ -1,0 +1,243 @@
+.banquets {
+  padding: 120px 0;
+  background: var(--dark-2);
+}
+
+.banquets__top {
+  margin-bottom: 64px;
+}
+
+.banquets__header {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: end;
+}
+
+.banquets__title {
+  font-size: clamp(32px, 3.5vw, 52px);
+  color: var(--text-primary);
+  line-height: 1.15;
+  margin-top: 12px;
+}
+
+.banquets__title em {
+  font-style: italic;
+  color: var(--gold);
+}
+
+.banquets__subtitle {
+  font-size: 15.5px;
+  color: var(--text-muted);
+  line-height: 1.85;
+  font-weight: 300;
+  max-width: 480px;
+}
+
+/* Venue Cards */
+.banquets__venues {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr;
+  gap: 24px;
+  margin-bottom: 64px;
+}
+
+.banquet-card {
+  background: var(--dark-3);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  transition: all var(--transition);
+  display: flex;
+  flex-direction: column;
+}
+
+.banquet-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(201, 168, 76, 0.2);
+  box-shadow: var(--shadow-lg);
+}
+
+.banquet-card--featured {
+  border-color: rgba(201, 168, 76, 0.15);
+}
+
+.banquet-card__img-wrap {
+  position: relative;
+  height: 260px;
+  overflow: hidden;
+}
+
+.banquet-card--featured .banquet-card__img-wrap {
+  height: 320px;
+}
+
+.banquet-card__img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s ease;
+}
+
+.banquet-card:hover .banquet-card__img-wrap img {
+  transform: scale(1.06);
+}
+
+.banquet-card__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.65) 0%, transparent 55%);
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  padding: 20px;
+}
+
+.banquet-card__icon {
+  font-size: 32px;
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.5));
+}
+
+.banquet-card__body {
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  flex: 1;
+}
+
+.banquet-card__meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.banquet-card__capacity {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+  letter-spacing: 0.04em;
+}
+
+.banquet-card__capacity svg {
+  width: 14px;
+  height: 14px;
+  color: var(--gold);
+}
+
+.banquet-card__name {
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--text-primary);
+  line-height: 1.2;
+}
+
+.banquet-card__desc {
+  font-size: 14px;
+  color: var(--text-muted);
+  line-height: 1.75;
+  font-weight: 300;
+}
+
+.banquet-card__features {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.banquet-card__features li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.banquet-card__features li svg {
+  width: 14px;
+  height: 14px;
+  color: var(--gold);
+  flex-shrink: 0;
+}
+
+.banquet-card__cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: auto;
+  padding: 12px 24px;
+}
+
+/* Events Grid */
+.banquets__events {
+  background: var(--dark-3);
+  border-radius: var(--radius-lg);
+  padding: 40px;
+  border: 1px solid rgba(201, 168, 76, 0.1);
+}
+
+.banquets__events-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--gold);
+  margin-bottom: 24px;
+  font-family: 'Playfair Display', serif;
+}
+
+.banquets__events-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.banquets__event-chip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  background: var(--dark-4);
+  border-radius: 40px;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--text-muted);
+  transition: all var(--transition);
+}
+
+.banquets__event-chip:hover {
+  border-color: rgba(201, 168, 76, 0.35);
+  color: var(--gold);
+  background: rgba(201, 168, 76, 0.05);
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .banquets__venues {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .banquet-card--featured {
+    grid-column: span 2;
+  }
+
+  .banquet-card--featured .banquet-card__img-wrap {
+    height: 280px;
+  }
+}
+
+@media (max-width: 768px) {
+  .banquets__header {
+    grid-template-columns: 1fr;
+  }
+
+  .banquets__venues {
+    grid-template-columns: 1fr;
+  }
+
+  .banquet-card--featured {
+    grid-column: span 1;
+  }
+}
